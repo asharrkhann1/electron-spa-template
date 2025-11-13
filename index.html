@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Electron SPA Multiple Files</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- React + ReactDOM -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+  <!-- React Router DOM v5 -->
+  <script src="https://unpkg.com/react-router-dom@5.3.4/umd/react-router-dom.min.js"></script>
+
+  <!-- Babel -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+
+<body class="bg-gray-100">
+  <div id="root"></div>
+
+  <!-- Load page scripts -->
+  <script type="text/babel" src="./pages/home.js"></script>
+  <script type="text/babel" src="./pages/about.js"></script>
+
+
+  <!-- Main App -->
+  <script type="text/babel">
+    const { BrowserRouter, Switch, Redirect, Route, Link } = ReactRouterDOM;
+
+    function App() {
+
+      const [demoData, setDemoData] = React.useState('')
+
+      React.useEffect(() => {
+        window.electronAPI.test().then(setDemoData);
+      }, []);
+
+
+      const props = {
+        demoData, setDemoData,
+      };
+
+      return (
+        <BrowserRouter>
+          <nav class="bg-blue-500 p-4 text-white flex justify-between space-x-4">
+            <Link to="/">Home</Link>
+            <Link to="/about">About</Link>
+          </nav>
+          <Switch>
+            <Route exact path="/" render={(routeProps) => <Home {...routeProps} {...props} />} />
+            <Route path="/about" render={(routeProps) => <About {...routeProps} {...props} />} />
+            <Redirect to="/" />
+          </Switch>
+        </BrowserRouter >
+      );
+
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+
+</html>

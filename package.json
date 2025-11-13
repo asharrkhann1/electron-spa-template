@@ -1,0 +1,19 @@
+{
+  "name": "electron-spa-template",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "electron": "^39.1.2",
+    "electron-reload": "^1.5.0"
+  },
+  "dependencies": {
+    "sqlite3": "^5.1.7"
+  }
+}
