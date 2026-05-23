@@ -1,0 +1,40 @@
+{
+  "name": "financer",
+  "version": "1.0.0",
+  "main": "electron/main.js",
+  "scripts": {
+    "react": "webpack serve --mode development",
+    "electron": "wait-on http://localhost:3000 && nodemon --watch electron --exec electron .",
+    "dev": "concurrently \"npm run react\" \"npm run electron\"",
+    "build": "webpack --mode production"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "electron": "^41.7.0",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.0",
+    "@babel/preset-env": "^7.29.5",
+    "@babel/preset-react": "^7.28.5",
+    "autoprefixer": "^10.5.0",
+    "babel-loader": "^10.1.1",
+    "concurrently": "^9.2.1",
+    "css-loader": "^7.1.4",
+    "electron-reload": "^2.0.0-alpha.1",
+    "html-webpack-plugin": "^5.6.7",
+    "nodemon": "^3.1.14",
+    "postcss": "^8.5.15",
+    "postcss-loader": "^8.2.1",
+    "style-loader": "^4.0.0",
+    "tailwindcss": "^3.4.19",
+    "wait-on": "^9.0.10",
+    "webpack": "^5.107.1",
+    "webpack-cli": "^7.0.2",
+    "webpack-dev-server": "^5.2.4"
+  }
+}

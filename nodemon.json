@@ -1,0 +1,6 @@
+{
+  "watch": ["electron"],
+  "ext": "js",
+  "ignore": ["dist"],
+  "exec": "electron ."
+}
